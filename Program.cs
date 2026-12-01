@@ -1,0 +1,39 @@
+﻿using System.Diagnostics;
+
+namespace AOC2026;
+
+internal class Program
+{
+	public static void Main(string[] args)
+	{
+		int day = ValidateArgs(args);
+
+		Console.WriteLine($"===== Advent of Code 2026 =====\nDay {day:D2}:");
+		long startTime = Stopwatch.GetTimestamp();
+		List<string> input = [.. File.ReadAllLines($"Day{day:D2}/input.txt")];
+
+		switch (day)
+		{
+			default:
+				Console.WriteLine("Day not found");
+				break;
+		}
+
+		TimeSpan elapsed = Stopwatch.GetElapsedTime(startTime);
+		int elapsedMs = (int)Math.Floor(elapsed.TotalMilliseconds);
+		Console.WriteLine($"The program finished in {elapsedMs} ms");
+	}
+
+	private static int ValidateArgs(string[] args)
+	{
+		if (args.Length != 1 || !args[0].StartsWith("-day="))
+		{
+			throw new Exception("Missing argument 'day'. Example: '-day=1'");
+		}
+		if (!int.TryParse(args[0][5..].Trim(), out int day) || day is < 1 or > 12)
+		{
+			throw new Exception("Invalid value for 'day'");
+		}
+		return day;
+	}
+}
