@@ -14,6 +14,10 @@ internal class Program
 
 		switch (day)
 		{
+			case 1:
+				Day01.SolvePart1(input);
+				Day01.SolvePart2(input);
+				break;
 			default:
 				Console.WriteLine("Day not found");
 				break;
