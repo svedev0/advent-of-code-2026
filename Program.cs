@@ -46,6 +46,10 @@ internal class Program
 				Day08.SolvePart1(input);
 				Day08.SolvePart2(input);
 				break;
+			case 9:
+				Day09.SolvePart1(input);
+				Day09.SolvePart2(input);
+				break;
 			default:
 				Console.WriteLine("Day not found");
 				break;
